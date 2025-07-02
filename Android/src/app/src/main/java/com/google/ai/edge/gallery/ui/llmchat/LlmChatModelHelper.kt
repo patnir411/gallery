@@ -50,7 +50,8 @@ typealias CleanUpListener = () -> Unit
 
 data class LlmModelInstance(val engine: Engine, var conversation: Conversation)
 
-object LlmChatModelHelper {
+@Singleton
+class LlmChatModelHelper @Inject constructor() {
   // Indexed by model name.
   private val cleanUpListeners: MutableMap<String, CleanUpListener> = mutableMapOf()
 
