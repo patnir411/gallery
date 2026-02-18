@@ -809,6 +809,17 @@ constructor(
           }
         }
 
+        // Share Ask Image models with Toggle Server (same image-capable models).
+        val toggleServerTask = curTasks.find { it.id == BuiltInTaskId.TOGGLE_SERVER }
+        val askImageTask = curTasks.find { it.id == BuiltInTaskId.LLM_ASK_IMAGE }
+        if (toggleServerTask != null && askImageTask != null) {
+          for (model in askImageTask.models) {
+            if (!toggleServerTask.models.contains(model)) {
+              toggleServerTask.models.add(model)
+            }
+          }
+        }
+
         // Process all tasks.
         processTasks()
 

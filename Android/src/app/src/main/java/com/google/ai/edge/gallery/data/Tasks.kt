@@ -128,6 +128,7 @@ object BuiltInTaskId {
   const val LLM_MOBILE_ACTIONS = "llm_mobile_actions"
   const val LLM_TINY_GARDEN = "llm_tiny_garden"
   const val MP_SCRAPBOOK = "mp_scrapbook"
+  const val TOGGLE_SERVER = "toggle_server"
 }
 
 private val allLegacyTaskIds: Set<String> =
